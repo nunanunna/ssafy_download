@@ -1,0 +1,22 @@
+# Exclude installer files
+*.exe
+*.msi
+
+# Exclude large archive files
+*.zip
+*.tar
+*.tar.xz
+
+# Exclude large model weights
+*.gguf
+
+# Exclude Unreal Engine packages
+*.pak
+
+# Exclude build/cache folders and files
+__pycache__/
+*.pyc
+
+# Exclude git backup folders
+.git_backup/
+*.git_backup

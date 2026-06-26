@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>슥법 — 최신 법안을 슥, 훑다</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  :root {
+    --ease-suk: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-quick: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --surface-2: #F4F3EE;
+    --line: #ECEBE5;
+    --line-strong: #D9D7CF;
+    --ink: #18181B;
+    --ink-2: #44444A;
+    --ink-3: #84848A;
+    --ink-4: #A8A8AD;
+    --accent: oklch(0.42 0.08 245);
+    --accent-ink: oklch(0.34 0.08 245);
+    --accent-soft: oklch(0.96 0.02 245);
+    --accent-soft-2: oklch(0.92 0.035 245);
+    --highlight: oklch(0.93 0.05 245);
+    --shadow-sm: 0 1px 2px rgba(20,20,25,.04), 0 1px 1px rgba(20,20,25,.03);
+    --shadow-md: 0 6px 24px -8px rgba(20,20,25,.10), 0 2px 6px rgba(20,20,25,.04);
+    --shadow-lg: 0 24px 60px -24px rgba(20,20,25,.22), 0 4px 12px rgba(20,20,25,.05);
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 22px;
+    --r-xl: 28px;
+    --r-pill: 999px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  /* ============ MOTION ============ */
+  @keyframes sukSweep {
+    0%, 55% { transform: translateX(-120%); }
+    85% { transform: translateX(120%); }
+    100% { transform: translateX(120%); }
+  }
+  @keyframes sukIn {
+    from { opacity: 0; transform: translateX(-28px); filter: blur(2px); }
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+  }
+  @keyframes sukRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sukLineDraw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes sukMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes sukCaret {
+    0%, 100% { transform: translateX(0); opacity: .8; }
+    50% { transform: translateX(4px); opacity: 1; }
+  }
+
+  /* ============ HEADER ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250,250,247,.88);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 16px 32px;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; cursor: pointer; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px; background: var(--ink);
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -0.04em;
+    position: relative; overflow: hidden;
+    transition: transform .35s var(--ease-suk);
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: sukSweep 3.6s var(--ease-suk) infinite;
+  }
+  .brand:hover .brand-mark { transform: rotate(-4deg); }
+  .brand small { color: var(--ink-3); font-weight: 500; margin-left: 2px; }
+  .nav { display: flex; gap: 2px; }
+  .nav a {
+    padding: 8px 14px; border-radius: var(--r-pill); font-size: 14.5px; color: var(--ink-2); font-weight: 500;
+    transition: background .15s, color .15s;
+  }
+  .nav a:hover { background: var(--surface-2); color: var(--ink); }
+  .nav a.active { background: var(--ink); color: #fff; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: var(--r-pill); display: grid; place-items: center;
+    color: var(--ink-2); transition: background .15s, color .15s;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft-2);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--accent-ink);
+  }
+
+  /* ============ TICKER ============ */
+  .ticker { background: var(--ink); color: #fff; overflow: hidden; position: relative; }
+  .ticker-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; align-items: center; padding-left: 32px; }
+  .ticker-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 22px 10px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    color: rgba(255,255,255,.95); position: relative;
+  }
+  .ticker-label::after { content: ""; position: absolute; right: 0; top: 25%; bottom: 25%; width: 1px; background: rgba(255,255,255,.2); }
+  .ticker-pulse {
+    width: 7px; height: 7px; border-radius: 50%; background: oklch(0.75 0.16 25);
+    animation: tickerPulse 1.4s ease-out infinite;
+  }
+  @keyframes tickerPulse {
+    0% { box-shadow: 0 0 0 0 oklch(0.75 0.16 25 / 0.6); }
+    100% { box-shadow: 0 0 0 9px oklch(0.75 0.16 25 / 0); }
+  }
+  .ticker-viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 56px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 56px), transparent 100%);
+  }
+  .ticker-track { display: inline-flex; gap: 40px; padding: 11px 32px 11px 24px; animation: sukMarquee 42s linear infinite; white-space: nowrap; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-item { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,.78); cursor: pointer; transition: color .15s; }
+  .ticker-item:hover { color: #fff; }
+  .ticker-item b { color: #fff; font-weight: 600; }
+  .ticker-item .ti-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); font-weight: 500; }
+  .ticker-item .ti-sep { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,.3); }
+
+  /* ============ LAYOUT ============ */
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 32px 96px; }
+  .view { display: none; }
+  .view.active { display: block; animation: sukRise .4s var(--ease-suk); }
+
+  /* ============ SEARCH ============ */
+  .search-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+    margin: 8px 0 28px;
+  }
+  .search {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: 14px 18px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search:focus-within { border-color: var(--line-strong); box-shadow: 0 0 0 4px rgba(20,20,25,.04); }
+  .search svg { color: var(--ink-3); flex: 0 0 auto; }
+  .search input { border: none; outline: none; background: transparent; flex: 1; font-size: 15.5px; color: var(--ink); font-family: inherit; }
+  .search input::placeholder { color: var(--ink-4); }
+  .search .suk-caret { color: var(--accent); font-weight: 700; animation: sukCaret 1.4s var(--ease-suk) infinite; }
+  .search .kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--ink-3); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; background: var(--bg); }
+  .sort-btn {
+    display: inline-flex; gap: 8px; align-items: center;
+    padding: 14px 18px; border-radius: var(--r-md);
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 14.5px; font-weight: 500; color: var(--ink-2);
+  }
+  .sort-btn:hover { background: var(--surface-2); }
+
+  /* ============ SECTION HEADS ============ */
+  .section-head { display: flex; align-items: end; justify-content: space-between; margin: 4px 0 20px; }
+  .section-head h2 { margin: 0; font-size: 26px; letter-spacing: -0.025em; font-weight: 700; }
+  .section-head .sub { color: var(--ink-3); font-size: 14px; margin-top: 6px; }
+
+  /* ============ CAROUSEL ============ */
+  .carousel { position: relative; }
+  .carousel-viewport {
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    touch-action: pan-y;
+  }
+  .carousel-track {
+    display: flex;
+    will-change: transform;
+    transition: transform .9s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: grab;
+  }
+  .carousel-track.dragging { cursor: grabbing; transition: none; }
+  .carousel-slide {
+    flex: 0 0 100%;
+    padding: 0 6px;
+    user-select: none;
+  }
+
+  /* hero card inside carousel */
+  .pick {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    padding: 56px 64px;
+    display: flex; flex-direction: column;
+    min-height: 440px;
+    overflow: hidden;
+    --rx: 0deg; --ry: 0deg; --sx: 0px; --sy: 14px;
+    transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform .55s var(--ease-suk), box-shadow .55s var(--ease-suk);
+    box-shadow: 0 14px 40px -20px rgba(20,20,25,.18), 0 2px 6px rgba(20,20,25,.04);
+  }
+  .pick.tilting {
+    transition: transform .12s linear, box-shadow .12s linear;
+    box-shadow:
+      var(--sx) var(--sy) 64px -16px rgba(20,20,25,.28),
+      calc(var(--sx) * -0.4) calc(var(--sy) * 0.4) 20px -8px rgba(20,20,25,.1),
+      0 1px 2px rgba(20,20,25,.04);
+  }
+  .pick-shine {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.5), transparent 55%);
+    opacity: 0; transition: opacity .35s var(--ease-suk);
+    mix-blend-mode: overlay;
+    border-radius: var(--r-xl);
+  }
+  .pick.tilting .pick-shine { opacity: 1; }
+  .pick > * { position: relative; z-index: 1; }
+  .pick-side, .pick > div:not(.pick-shine):not(.pick-num) { transform: translateZ(16px); }
+  .pick::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent); transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .6s var(--ease-suk);
+  }
+  .pick.in-view::before { transform: scaleX(1); }
+  .pick-num {
+    position: absolute; top: 32px; right: 40px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px; font-weight: 700; color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    z-index: 3;
+  }
+  .pick-num span { color: var(--ink-4); }
+  .pick h2 { margin: 0 0 22px; font-size: 44px; line-height: 1.18; letter-spacing: -0.035em; font-weight: 800; max-width: 22ch; text-wrap: pretty; }
+  .pick .summary { color: var(--ink-2); font-size: 16px; line-height: 1.7; margin: 0; max-width: 56ch; padding-left: 20px; }
+  .pick .summary li { margin-bottom: 8px; }
+  .pick-cats { display: flex; gap: 6px; margin: 26px 0 16px; }
+  .pick-cats .tag { font-size: 12.5px; padding: 5px 12px; border-radius: var(--r-pill); background: rgba(255,255,255,.7); color: var(--ink-2); font-weight: 600; }
+  .pick-cats .tag.accent { background: var(--accent); color: #fff; }
+  .pick-eyebrow {
+    display: inline-flex; gap: 8px; align-items: center;
+    font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
+    background: rgba(255,255,255,.75); padding: 7px 14px; border-radius: var(--r-pill);
+    width: max-content;
+  }
+  .pick-eyebrow::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    animation: tickerPulse 2s ease-out infinite;
+  }
+  .pick-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-top: 28px; }
+  .pick-meta b { color: var(--ink); font-weight: 600; }
+  .pick-cta {
+    display: inline-flex; gap: 8px; align-items: center;
+    padding: 14px 22px; background: var(--ink); color: #fff;
+    border-radius: var(--r-pill); font-weight: 600; font-size: 14.5px;
+    margin-top: 28px; width: max-content;
+    position: relative; overflow: hidden;
+  }
+  .pick-cta::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: sukSweep 2.8s var(--ease-suk) infinite;
+  }
+  .pick-cta svg { transition: transform .3s var(--ease-suk); }
+  .pick-cta:hover svg { transform: translateX(6px); }
+
+  /* inline footer: stage + stats together */
+  .pick-foot {
+    margin-top: 36px; padding-top: 26px; border-top: 1px dashed rgba(0,0,0,.12);
+    display: grid; grid-template-columns: 1.4fr auto auto; gap: 36px; align-items: end;
+  }
+  .pick-foot .stage-block { min-width: 0; }
+  .pick-foot h4 { margin: 0 0 10px; font-size: 11.5px; color: var(--ink-3); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .stage-track { display: flex; align-items: center; gap: 6px; }
+  .stage-step { flex: 1; height: 6px; border-radius: 4px; background: rgba(0,0,0,.08); }
+  .stage-step.done { background: var(--accent); }
+  .stage-step.active { background: var(--accent); position: relative; }
+  .stage-step.active::after { content: ""; position: absolute; right: -2px; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+  .stage-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .stage-labels span.active { color: var(--accent-ink); font-weight: 700; }
+  .pick-stat { text-align: right; }
+  .stat-num { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat-lbl { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
+  .stat-pos { color: oklch(0.45 0.12 155); }
+  .stat-neg { color: oklch(0.5 0.16 25); }
+
+  /* carousel controls */
+  .carousel-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 22px;
+  }
+  .carousel-dots { display: flex; gap: 10px; align-items: center; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--line-strong);
+    transition: width .35s var(--ease-suk), background .25s;
+    cursor: pointer;
+  }
+  .dot.active { width: 32px; background: var(--ink); border-radius: 4px; }
+  .carousel-arrows { display: flex; gap: 8px; }
+  .arrow {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--ink-2);
+    transition: background .15s, transform .15s var(--ease-suk), color .15s, border-color .15s;
+  }
+  .arrow:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .arrow:active { transform: scale(.94); }
+  .arrow:disabled { opacity: .35; cursor: not-allowed; }
+  .arrow:disabled:hover { background: var(--surface); color: var(--ink-2); border-color: var(--line); }
+  .swipe-hint {
+    font-size: 12.5px; color: var(--ink-3);
+    display: inline-flex; gap: 8px; align-items: center;
+    margin-left: 16px;
+  }
+  .swipe-hint .key { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink-3); }
+
+  /* ============ FILTERS ============ */
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 18px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; padding: 9px 16px; border-radius: var(--r-pill);
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 14px; font-weight: 500; color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 7px;
+    white-space: nowrap;
+    transition: transform .12s ease, background .15s, border-color .15s, color .15s;
+    animation: sukIn .5s var(--ease-suk) backwards;
+  }
+  .chip:hover { background: var(--surface-2); }
+  .chip:active { transform: scale(.97); }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-4); }
+  .chip.active .dot { background: #fff; opacity: .6; }
+  .chip .count { font-variant-numeric: tabular-nums; opacity: .55; font-size: 12.5px; margin-left: 2px; }
+
+  /* ============ GRID (LATEST) ============ */
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 22px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 14px;
+    position: relative; overflow: hidden;
+    --rx: 0deg; --ry: 0deg; --sx: 0px; --sy: 8px;
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform .45s var(--ease-suk), box-shadow .45s var(--ease-suk), border-color .3s var(--ease-suk), background-color .3s var(--ease-suk);
+    animation: sukIn .55s var(--ease-suk) var(--delay, 0s) backwards;
+    box-shadow: var(--shadow-sm);
+  }
+  .card.tilting {
+    transition: transform .12s linear, box-shadow .12s linear, border-color .3s, background-color .3s;
+    box-shadow:
+      var(--sx) var(--sy) 44px -10px rgba(20,20,25,.22),
+      calc(var(--sx) * -0.4) calc(var(--sy) * 0.4) 16px -6px rgba(20,20,25,.08),
+      0 1px 2px rgba(20,20,25,.04);
+  }
+  /* shine that follows the cursor */
+  .card-shine {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.45), transparent 60%);
+    opacity: 0; transition: opacity .3s var(--ease-suk);
+    mix-blend-mode: overlay;
+  }
+  .card.tilting .card-shine { opacity: 1; }
+  /* highlight hover: slide accent fill */
+  .card::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--highlight) 100%);
+    transform: translateX(-101%);
+    transition: transform .5s var(--ease-suk);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .card:hover::after { transform: translateX(0); }
+  .card:hover { border-color: var(--accent-soft-2); }
+  .card > * { position: relative; z-index: 1; }
+  .card-shine { z-index: 2 !important; }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .5s var(--ease-suk);
+    z-index: 2;
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .span-3 { grid-column: span 3; }
+  .span-2 { grid-column: span 2; }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+
+  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); transition: background .3s, color .3s; white-space: nowrap; }
+  .tag.accent { background: var(--accent-soft); color: var(--accent-ink); }
+  .card:hover .tag { background: rgba(255,255,255,.7); }
+  .card:hover .tag.accent { background: var(--accent); color: #fff; }
+
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -0.02em; font-weight: 700; text-wrap: pretty; }
+  .card .summary {
+    color: var(--ink-2); font-size: 14px; line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    transition: color .3s;
+  }
+  .card:hover .summary { color: var(--ink); }
+  .card-foot {
+    margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: var(--ink-3);
+    position: relative; gap: 10px;
+    transition: border-color .3s;
+  }
+  .card:hover .card-foot { border-color: var(--accent-soft-2); }
+  .card-foot .stage { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink-2); }
+  .stage-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-4); }
+  .stage-dot.s1 { background: oklch(0.7 0.1 60); }
+  .stage-dot.s2 { background: oklch(0.6 0.1 250); }
+  .stage-dot.s3 { background: oklch(0.55 0.13 155); }
+  .stage-dot.s4 { background: oklch(0.45 0.1 290); }
+  .card-foot .foot-date { transition: opacity .2s var(--ease-suk); }
+  .card:hover .foot-date { opacity: 0; }
+  .suk-hint {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%) translateX(-8px);
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
+    opacity: 0; transition: opacity .25s var(--ease-suk), transform .35s var(--ease-suk);
+  }
+  .card:hover .suk-hint { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .card.compact h3 { font-size: 16px; }
+  .card.compact .summary { -webkit-line-clamp: 2; font-size: 13.5px; }
+  .card .bookmark {
+    position: absolute; top: 18px; right: 18px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--ink-3);
+    opacity: 0; transition: opacity .15s, background .15s;
+    z-index: 3;
+  }
+  .card:hover .bookmark { opacity: 1; }
+  .card .bookmark:hover { background: rgba(255,255,255,.7); color: var(--ink); }
+  .card .bookmark.saved { opacity: 1; color: var(--accent-ink); }
+
+  /* ============ WEEKLY ============ */
+  .weekly-list {
+    display: grid; gap: 10px;
+  }
+  .weekly-row {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: transform .3s var(--ease-suk), border-color .3s var(--ease-suk), background-color .3s var(--ease-suk);
+    animation: sukIn .5s var(--ease-suk) var(--delay, 0s) backwards;
+  }
+  .weekly-row::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--accent-soft) 0%, var(--highlight) 100%);
+    transform: translateX(-101%);
+    transition: transform .55s var(--ease-suk);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .weekly-row:hover::after { transform: translateX(0); }
+  .weekly-row:hover { border-color: var(--accent-soft-2); transform: translateX(4px); }
+  .weekly-row > * { position: relative; z-index: 1; }
+  .weekly-row::before {
+    content: ""; position: absolute; left: 0; top: 16px; bottom: 16px;
+    width: 3px; background: var(--accent);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform .5s var(--ease-suk);
+    z-index: 2;
+  }
+  .weekly-row:hover::before { transform: scaleY(1); }
+  .weekly-rank {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 40px; font-weight: 800; color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+    line-height: 1; letter-spacing: -0.04em;
+    transition: color .3s;
+  }
+  .weekly-row:hover .weekly-rank { color: var(--accent); }
+  .weekly-row:nth-child(1) .weekly-rank,
+  .weekly-row:nth-child(2) .weekly-rank,
+  .weekly-row:nth-child(3) .weekly-rank { color: var(--ink); }
+  .weekly-row:nth-child(1):hover .weekly-rank,
+  .weekly-row:nth-child(2):hover .weekly-rank,
+  .weekly-row:nth-child(3):hover .weekly-rank { color: var(--accent); }
+  .weekly-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .weekly-cats { display: flex; gap: 6px; }
+  .weekly-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+  .weekly-snip { color: var(--ink-3); font-size: 13.5px; line-height: 1.5; max-width: 60ch;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .weekly-stats { display: flex; flex-direction: column; align-items: end; gap: 4px; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .weekly-views { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .weekly-trend { font-weight: 700; color: oklch(0.45 0.1 155); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .weekly-trend.down { color: oklch(0.55 0.13 25); }
+  .weekly-go { color: var(--ink-3); transition: transform .3s var(--ease-suk), color .3s; }
+  .weekly-row:hover .weekly-go { color: var(--accent); transform: translateX(6px); }
+
+  /* ============ SEARCH RESULTS (NL) ============ */
+  .nl-query {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 22px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--r-md);
+    margin-bottom: 18px;
+  }
+  .nl-query-mark {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: #fff;
+    display: grid; place-items: center; flex: 0 0 auto;
+  }
+  .nl-query-text { flex: 1; min-width: 0; }
+  .nl-query-text small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .nl-query-text .q { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .nl-edit { font-size: 13px; color: var(--ink-3); padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--bg); transition: background .15s, color .15s; flex: 0 0 auto; }
+  .nl-edit:hover { background: var(--surface-2); color: var(--ink); }
+
+  .ai-card {
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: 28px 32px;
+    display: grid; grid-template-columns: 52px 1fr; gap: 22px;
+    position: relative; overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .ai-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    animation: sukLineDraw .6s var(--ease-suk) .1s forwards;
+  }
+  .ai-avatar {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--ink); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 24px; letter-spacing: -0.04em;
+    position: relative; overflow: hidden;
+  }
+  .ai-avatar::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: sukSweep 2.8s var(--ease-suk) infinite;
+  }
+  .ai-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ai-title {
+    font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: 0.05em; text-transform: uppercase;
+    display: inline-flex; gap: 8px; align-items: center;
+  }
+  .ai-title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: tickerPulse 2s ease-out infinite; }
+  .ai-text { font-size: 18px; line-height: 1.65; letter-spacing: -0.015em; color: var(--ink); font-weight: 500; text-wrap: pretty; }
+  .ai-text .blink { display: inline-block; width: 2px; height: 18px; background: var(--accent); margin-left: 2px; vertical-align: middle; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  .ai-loading-dots {
+    display: inline-flex; gap: 4px; font-size: 18px; color: var(--ink-3); margin-left: 4px;
+  }
+  .ai-loading-dots span { animation: dotBounce 1.2s var(--ease-suk) infinite; display: inline-block; }
+  .ai-loading-dots span:nth-child(2) { animation-delay: .15s; }
+  .ai-loading-dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes dotBounce { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+  .examples-head { font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; margin: 36px 0 14px; }
+  .example-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .example-chip {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 16px 20px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-md); cursor: pointer;
+    font-size: 14.5px; color: var(--ink-2); font-weight: 500;
+    transition: background .2s var(--ease-suk), border-color .2s, color .2s, transform .2s var(--ease-suk);
+    position: relative; overflow: hidden;
+  }
+  .example-chip::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, var(--accent-soft) 0%, var(--highlight) 100%);
+    transform: translateX(-101%);
+    transition: transform .5s var(--ease-suk);
+  }
+  .example-chip:hover::after { transform: translateX(0); }
+  .example-chip:hover { border-color: var(--accent-soft-2); color: var(--ink); transform: translateX(3px); }
+  .example-chip > * { position: relative; z-index: 1; }
+  .example-chip .ec-mark {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); color: var(--ink-3);
+    display: grid; place-items: center; flex: 0 0 auto; font-size: 13px; font-weight: 800;
+    transition: background .25s, color .25s;
+  }
+  .example-chip:hover .ec-mark { background: var(--ink); color: #fff; }
+
+  /* ============ MODAL ============ */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(20,20,25,.45);
+    backdrop-filter: blur(4px); z-index: 100;
+    display: grid; place-items: center;
+    animation: fadeIn .18s ease; padding: 28px;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal {
+    background: var(--surface); border-radius: var(--r-lg);
+    max-width: 720px; width: 100%; max-height: 86vh; overflow: auto;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp .32s var(--ease-suk);
+    position: relative;
+  }
+  .modal::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    animation: sukLineDraw .6s var(--ease-suk) .1s forwards;
+  }
+  .modal-head {
+    position: sticky; top: 0; background: var(--surface);
+    padding: 22px 32px 18px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: start; gap: 16px;
+    z-index: 2;
+  }
+  .modal-head .close { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); flex: 0 0 auto; }
+  .modal-head .close:hover { background: var(--surface-2); color: var(--ink); }
+  .modal-body { padding: 24px 32px 32px; }
+  .modal h2 { margin: 8px 0 12px; font-size: 24px; line-height: 1.3; letter-spacing: -0.025em; font-weight: 700; }
+  .modal-meta { display: flex; gap: 14px; font-size: 13px; color: var(--ink-3); flex-wrap: wrap; margin-bottom: 22px; }
+  .modal-meta b { color: var(--ink-2); font-weight: 600; }
+  .modal-stage { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 20px; margin-bottom: 24px; }
+  .modal-section { margin-bottom: 24px; }
+  .modal-section h4 { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-3); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .modal-section p, .modal-section ul { color: var(--ink-2); font-size: 14.5px; line-height: 1.7; margin: 0; }
+  .modal-section ul { padding-left: 18px; }
+  .modal-section ul li { margin-bottom: 6px; }
+  .similar { display: grid; gap: 8px; }
+  .similar-item { padding: 12px 16px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; transition: background .15s, border-color .15s; }
+  .similar-item:hover { background: var(--surface-2); border-color: var(--line-strong); }
+  .similar-title { font-size: 14px; font-weight: 600; }
+  .similar-meta { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .modal-actions { display: flex; gap: 10px; padding-top: 8px; }
+  .btn { padding: 12px 18px; border-radius: var(--r-pill); font-weight: 600; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #000; }
+  .btn-ghost { background: var(--surface-2); color: var(--ink-2); }
+  .btn-ghost:hover { background: var(--line); color: var(--ink); }
+
+  /* ============ FOOTER ============ */
+  footer { max-width: 1240px; margin: 0 auto; padding: 24px 32px 64px; color: var(--ink-3); font-size: 12.5px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+  footer .disclaimer { max-width: 60ch; line-height: 1.6; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .span-3, .span-2, .span-4, .span-6 { grid-column: span 2; }
+    .pick { padding: 32px; }
+    .pick h2 { font-size: 28px; }
+    .pick-foot { grid-template-columns: 1fr; gap: 20px; }
+    .pick-stat { text-align: left; }
+    .weekly-row { grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 20px; }
+    .weekly-stats, .weekly-go { display: none; }
+    .topbar-inner { grid-template-columns: auto auto; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" data-route="home">
+      <div class="brand-mark">슥</div>
+      <span>슥법</span>
+      <small>· SSK-Law</small>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-route="home">홈</a>
+      <a href="#/latest" data-route="latest">최신 법안</a>
+      <a href="#/weekly" data-route="weekly">인기 법안</a>
+      <a href="#/" data-route="home" style="opacity:.6;pointer-events:none">분야별</a>
+      <a href="#/" data-route="home" style="opacity:.6;pointer-events:none">내 북마크</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="알림">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </button>
+      <div class="avatar">JS</div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-label"><span class="ticker-pulse"></span>지금 슥</div>
+    <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="search-row">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" placeholder="슥, 찾아보세요  ·  예: 청년 월세, 플랫폼 노동, 기후" autocomplete="off" />
+        <span class="suk-caret">슥</span>
+        <span class="kbd">⌘ K</span>
+      </label>
+      <button class="sort-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+        <span>오늘의 큐레이션</span>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>오늘 슥 보기 좋은 법안</h2>
+        <div class="sub">5월 14일 · 슥법 에디터가 고른 다섯 법안을 옆으로 슥 넘겨가며 확인하세요.</div>
+      </div>
+    </div>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <div class="carousel-controls">
+        <div class="carousel-dots" id="dots"></div>
+        <div class="swipe-hint">
+          <span>슥 넘기기</span>
+          <span class="key">←</span>
+          <span class="key">→</span>
+        </div>
+        <div class="carousel-arrows">
+          <button class="arrow" id="prev" aria-label="이전">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="arrow" id="next" aria-label="다음">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LATEST ============ -->
+  <section class="view" id="view-latest">
+    <div class="section-head">
+      <div>
+        <h2>슥 훑어보는 최신 법안</h2>
+        <div class="sub">최근 2주 안에 새롭게 올라온 법안들. 카드에 마우스를 올리면 슥 들여다볼 수 있어요.</div>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <section class="grid" id="grid"></section>
+  </section>
+
+  <!-- ============ WEEKLY ============ -->
+  <section class="view" id="view-weekly">
+    <div class="section-head">
+      <div>
+        <h2>이번 주 가장 많이 슥본 법안</h2>
+        <div class="sub">조회수와 북마크 수를 합산한 주간 랭킹이에요.</div>
+      </div>
+    </div>
+    <div class="weekly-list" id="weeklyList"></div>
+  </section>
+  <!-- ============ SEARCH (NL) ============ -->
+  <section class="view" id="view-search">
+    <div class="search-row">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput2" placeholder="슥, 자연어로 물어보세요" autocomplete="off" />
+        <span class="suk-caret">슥</span>
+      </label>
+      <button class="sort-btn" id="backHome">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>홈으로</span>
+      </button>
+    </div>
+
+    <div class="nl-query">
+      <div class="nl-query-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <div class="nl-query-text">
+        <small>시민이 물었어요</small>
+        <div class="q" id="queryEcho"></div>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-avatar">슥</div>
+      <div class="ai-body">
+        <div class="ai-title">슥법이 정리한 답</div>
+        <div class="ai-text" id="aiText"></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin: 16px 0 18px;">
+      <div>
+        <h2 id="resultsTitle">관련 법안</h2>
+        <div class="sub" id="resultsSub">카드 위에 마우스를 올리면 입체적으로 슥 따라와요.</div>
+      </div>
+    </div>
+    <section class="grid" id="searchGrid"></section>
+
+    <div class="examples-head">이런 것도 슥, 물어보세요</div>
+    <div class="example-chips" id="exampleChips"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="disclaimer">
+    슥법은 최신 법안을 시민의 언어로 빠르게 훑어볼 수 있도록 큐레이션하는 디자인 시안입니다.
+    실제 법안 내용·진행 상태는 국회 의안정보시스템 공식 자료를 참고해 주세요.
+  </div>
+  <div>© 2026 슥법 · SSK-Law 시안</div>
+</footer>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ============ DATA ============ */
+const CATEGORIES = [
+  { id: "all", label: "전체", count: 142 },
+  { id: "labor", label: "노동", count: 18 },
+  { id: "welfare", label: "복지", count: 24 },
+  { id: "housing", label: "주거", count: 12 },
+  { id: "economy", label: "경제", count: 21 },
+  { id: "education", label: "교육", count: 11 },
+  { id: "env", label: "환경 · 기후", count: 9 },
+  { id: "digital", label: "디지털", count: 14 },
+  { id: "health", label: "보건", count: 13 },
+  { id: "safety", label: "생활안전", count: 8 },
+];
+
+const STAGES = {
+  proposed:  { label: "발의",        cls: "s1", idx: 0 },
+  committee: { label: "위원회 심사",  cls: "s2", idx: 1 },
+  plenary:   { label: "본회의 상정",  cls: "s3", idx: 2 },
+  passed:    { label: "통과 · 공포",  cls: "s4", idx: 3 },
+};
+
+/* TODAY's PICKS — 5 (home carousel) */
+const PICKS = [
+  {
+    id: "p1",
+    title: "플랫폼 노동자에게도 유급 휴가와 산재보험을.",
+    cats: [{label:"노동", k:"labor", accent:true}, {label:"복지", k:"welfare"}],
+    proposedAt: "2026.04.28", proposer: "김○○ 의원 외 12인",
+    stage: "committee",
+    summary: [
+      "배달·대리·가사 등 플랫폼을 통해 일하는 노동자에게도 4대 보험과 유급 휴가를 단계적으로 보장합니다.",
+      "주 15시간 이상 일한 경우 연 5일의 유급 휴가를 도입합니다.",
+      "플랫폼 기업은 노동자 보호 알고리즘 운영 지침을 매년 공시합니다.",
+    ],
+    sentiment: 68, comments: 1284,
+    impact: "약 80만 명의 플랫폼 노동자에게 직접 영향. 휴식권·의료 안전망 확대.",
+    similar: [
+      { title: "특수형태근로종사자 권익 보호법 일부개정안", date: "2026.03.11", stage: "위원회" },
+      { title: "프리랜서 표준계약 의무화법", date: "2026.02.04", stage: "본회의" },
+    ]
+  },
+  {
+    id: "p2",
+    title: "청년 월세 지원 한도를 30만 원으로.",
+    cats: [{label:"주거", k:"housing", accent:true}, {label:"복지", k:"welfare"}],
+    proposedAt: "2026.05.07", proposer: "박○○ 의원 외 9인",
+    stage: "proposed",
+    summary: [
+      "만 19–34세 청년에게 월세 지원 한도를 월 20만 원에서 30만 원으로 인상합니다.",
+      "지원 기간을 12개월에서 24개월로 늘리고 보증금 대출 이자도 지원합니다.",
+      "수도권 외 지역에는 추가 가점을 부여합니다.",
+    ],
+    sentiment: 74, comments: 892,
+    impact: "지원 대상 약 13만 명 확대 예상.",
+    similar: [
+      { title: "신혼부부 전세자금 대출 한도 확대법", date: "2026.04.20", stage: "위원회" },
+      { title: "1인 가구 주거 안정 지원법", date: "2026.03.30", stage: "위원회" },
+    ]
+  },
+  {
+    id: "p3",
+    title: "중·고등학교 무상급식, 전국으로.",
+    cats: [{label:"교육", k:"education", accent:true}, {label:"복지", k:"welfare"}],
+    proposedAt: "2026.05.05", proposer: "이○○ 의원 외 8인",
+    stage: "committee",
+    summary: [
+      "지자체별로 다른 무상급식을 전국 중·고등학교로 확대합니다.",
+      "급식 재료의 30% 이상은 지역 농산물로 의무 조달합니다.",
+      "알레르기·종교적 식단을 위한 대체 메뉴 제공을 의무화합니다.",
+    ],
+    sentiment: 81, comments: 1542,
+    impact: "전국 중·고생 약 270만 명. 학부모 부담 평균 월 8만 원 절감.",
+    similar: [
+      { title: "친환경 학교급식 의무 비율 상향법", date: "2026.02.18", stage: "본회의" },
+    ]
+  },
+  {
+    id: "p4",
+    title: "소상공인 카드 수수료, 0.5%로.",
+    cats: [{label:"경제", k:"economy", accent:true}],
+    proposedAt: "2026.04.27", proposer: "오○○ 의원 외 7인",
+    stage: "plenary",
+    summary: [
+      "연 매출 3억 원 이하 소상공인의 카드 수수료를 0.5%로 인하합니다.",
+      "결제대행사(PG)의 추가 수수료를 명확히 공시하도록 합니다.",
+      "정기적인 수수료 적정성 검증을 도입합니다.",
+    ],
+    sentiment: 77, comments: 967,
+    impact: "전국 소상공인 약 290만 명 대상. 연간 평균 약 64만 원 절감 추정.",
+    similar: [
+      { title: "전통시장 카드결제 인프라 지원법", date: "2026.03.15", stage: "위원회" },
+    ]
+  },
+  {
+    id: "p5",
+    title: "기후 적응 도시계획, 의무가 됩니다.",
+    cats: [{label:"환경 · 기후", k:"env", accent:true}],
+    proposedAt: "2026.04.30", proposer: "한○○ 의원 외 14인",
+    stage: "committee",
+    summary: [
+      "인구 30만 명 이상 도시는 기후 적응 계획 수립을 의무화합니다.",
+      "폭염·침수 취약 지역에 그늘막·녹지 확보 기준을 신설합니다.",
+      "5년마다 적응 성과를 의무 공시합니다.",
+    ],
+    sentiment: 63, comments: 528,
+    impact: "전국 약 30개 광역·기초 지자체에 적용.",
+    similar: [
+      { title: "도시공원 최저 면적 기준 상향법", date: "2026.02.10", stage: "위원회" },
+    ]
+  },
+];
+
+/* LATEST GRID — 12 cards */
+const BILLS = [
+  { id: "b0", span: "span-6", featured: true, ...PICKS[0] },
+  { id: "b1", span: "span-3", ...PICKS[1] },
+  { id: "b2", span: "span-3", ...PICKS[2] },
+  { id: "b3", span: "span-2", compact: true,
+    title: "어린이 보행자 보호구역 확대·처벌 강화법",
+    cats: [{label:"생활안전", k:"safety", accent:true}],
+    proposedAt: "2026.05.03", proposer: "최○○ 의원 외 6인", stage: "committee",
+    summary: ["어린이집·유치원 반경 300m까지 보호구역을 확대합니다.","보호구역 내 신호 위반·과속 시 과태료를 2배로 상향합니다."],
+    impact: "전국 약 1.2만 개 어린이 시설 인근 도로에 적용.",
+    similar: [{title:"스쿨존 카메라 의무 설치법", date:"2026.01.21", stage:"통과"}]
+  },
+  { id: "b4", span: "span-2", compact: true,
+    title: "반려동물 진료비 표준화·보험 도입법",
+    cats: [{label:"생활", k:"welfare", accent:true}, {label:"보건", k:"health"}],
+    proposedAt: "2026.05.02", proposer: "정○○ 의원 외 11인", stage: "proposed",
+    summary: ["동물병원의 주요 진료 항목 가격을 표준 고시합니다.","민간 반려동물 보험에 정부가 일부 보조금을 지원합니다."],
+    impact: "반려가구 약 600만 가구의 진료비 예측 가능성 향상.",
+    similar: [{title:"동물병원 진료비 사전 공시제 법안", date:"2026.03.02", stage:"위원회"}]
+  },
+  { id: "b5", span: "span-2", compact: true, ...PICKS[4],
+    title: "기후 적응 도시계획 의무화법",
+  },
+  { id: "b6", span: "span-3", ...PICKS[3],
+    title: "소상공인 카드 수수료 인하·단계 조정법",
+  },
+  { id: "b7", span: "span-3",
+    title: "노인 대중교통 무료 이용 연령 단계적 조정법",
+    cats: [{label:"복지", k:"welfare", accent:true}, {label:"교통", k:"safety"}],
+    proposedAt: "2026.04.25", proposer: "윤○○ 의원 외 10인", stage: "committee",
+    summary: ["지하철·버스 무료 이용 연령을 65세에서 점진적으로 70세로 조정합니다.","조정 시기에는 저소득 노인에게 교통비 바우처를 별도 지원합니다.","광역철도까지 무료 이용 범위를 확대합니다."],
+    impact: "단기 재정 부담 완화와 함께 저소득 노인 보호 병행.",
+    similar: [{title:"노인 교통비 바우처 지원법", date:"2026.03.06", stage:"위원회"}]
+  },
+  { id: "b8", span: "span-2", compact: true,
+    title: "청소년 디지털 권리·알고리즘 투명성법",
+    cats: [{label:"디지털", k:"digital", accent:true}, {label:"교육", k:"education"}],
+    proposedAt: "2026.04.22", proposer: "장○○ 의원 외 9인", stage: "committee",
+    summary: ["만 18세 미만 사용자에게는 추천 알고리즘을 끌 수 있는 기본값을 의무화합니다.","교육 기관에서의 생성형 AI 활용 가이드라인을 마련합니다."],
+    impact: "주요 SNS·동영상 플랫폼 청소년 이용자 약 540만 명.",
+    similar: [{title:"디지털 잊혀질 권리법", date:"2026.02.27", stage:"위원회"}]
+  },
+  { id: "b9", span: "span-2", compact: true,
+    title: "공공장소 무료 와이파이 의무 설치법",
+    cats: [{label:"디지털", k:"digital", accent:true}],
+    proposedAt: "2026.04.20", proposer: "송○○ 의원 외 6인", stage: "proposed",
+    summary: ["도서관·복지관·공원 등 공공시설에 무료 와이파이 설치를 의무화합니다.","보안 기준과 개인정보 처리 원칙을 함께 규정합니다."],
+    impact: "전국 약 4.2만 개 공공시설 대상.", similar: []
+  },
+  { id: "b10", span: "span-2", compact: true,
+    title: "1인 가구 응급 의료 안전망법",
+    cats: [{label:"보건", k:"health", accent:true}, {label:"복지", k:"welfare"}],
+    proposedAt: "2026.04.18", proposer: "신○○ 의원 외 8인", stage: "committee",
+    summary: ["독거 1인 가구에 응급 호출 단말기와 정기 안부 점검을 제공합니다.","응급 시 가까운 의료기관과 자동 연계되도록 합니다."],
+    impact: "전국 1인 가구 중 취약계층 약 110만 명.", similar: []
+  },
+];
+
+const WEEKLY = [
+  { rank: 1, ref: "p1", title: "플랫폼 노동자 유급휴가·산재보험 보장법", cats: [{label:"노동", k:"labor", accent:true},{label:"복지", k:"welfare"}], snip: "4대 보험 의무화와 연 5일 유급 휴가를 단계 도입.", view: 128400, trend: "+42%" },
+  { rank: 2, ref: "p2", title: "청년 월세 지원 확대 및 상한 인상법", cats: [{label:"주거", k:"housing", accent:true}], snip: "월 20만 원 → 30만 원, 지원 기간 24개월로 확대.", view: 96200, trend: "+18%" },
+  { rank: 3, ref: "p3", title: "중·고등학교 무상급식 전면 확대법", cats: [{label:"교육", k:"education", accent:true}], snip: "전국 중·고생 270만 명 무상급식, 지역 농산물 30% 의무.", view: 71800, trend: "+11%" },
+  { rank: 4, ref: "b3", title: "어린이 보행자 보호구역 확대법", cats: [{label:"생활안전", k:"safety", accent:true}], snip: "보호구역 300m 확대, 위반 과태료 2배 상향.", view: 54300, trend: "+7%" },
+  { rank: 5, ref: "b4", title: "반려동물 진료비 표준화법", cats: [{label:"생활", k:"welfare", accent:true}], snip: "주요 진료비 표준 고시, 민간 보험 일부 보조.", view: 49100, trend: "-3%", down: true },
+  { rank: 6, ref: "p4", title: "소상공인 카드 수수료 인하법", cats: [{label:"경제", k:"economy", accent:true}], snip: "연매출 3억 원 이하 소상공인 수수료 0.5%.", view: 42600, trend: "+22%" },
+  { rank: 7, ref: "b7", title: "노인 대중교통 연령 조정법", cats: [{label:"복지", k:"welfare", accent:true}], snip: "65세 → 70세 점진 조정, 저소득 노인 바우처.", view: 38100, trend: "+5%" },
+  { rank: 8, ref: "b8", title: "청소년 디지털 권리법", cats: [{label:"디지털", k:"digital", accent:true}], snip: "추천 알고리즘 OFF 기본값 의무화.", view: 31900, trend: "+14%" },
+  { rank: 9, ref: "p5", title: "기후 적응 도시계획 의무화법", cats: [{label:"환경", k:"env", accent:true}], snip: "30만 명 이상 도시 적응 계획 의무 수립.", view: 28400, trend: "+9%" },
+  { rank: 10, ref: "b10", title: "1인 가구 응급 의료 안전망법", cats: [{label:"보건", k:"health", accent:true}], snip: "독거 1인 가구 응급 호출·안부 점검 도입.", view: 24800, trend: "-1%", down: true },
+];
+
+/* ============ HELPERS ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+let activeCat = "all";
+let savedSet = new Set(["b2"]);
+const ALL_BY_ID = {};
+PICKS.forEach(p => ALL_BY_ID[p.id] = p);
+BILLS.forEach(b => ALL_BY_ID[b.id] = b);
+
+/* ============ ROUTING ============ */
+function routeFromHash() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (h.startsWith("search")) return "search";
+  if (h === "latest" || h === "weekly") return h;
+  return "home";
+}
+function getQuery() {
+  const m = location.hash.match(/\?q=([^&]+)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+function setRoute(name) {
+  $$(".view").forEach(v => v.classList.remove("active"));
+  $(`#view-${name}`).classList.add("active");
+  $$("#nav a").forEach(a => a.classList.toggle("active", a.dataset.route === name));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "home") setTimeout(() => renderCarousel(), 30);
+  if (name === "latest") renderGrid();
+  if (name === "weekly") renderWeekly();
+  if (name === "search") renderSearch(getQuery());
+}
+window.addEventListener("hashchange", () => setRoute(routeFromHash()));
+
+/* ============ TICKER ============ */
+function renderTicker() {
+  const items = [
+    { t: "플랫폼 노동자 유급휴가·산재보험 보장법", c: "노동", s: "위원회" },
+    { t: "청년 월세 지원 확대법", c: "주거", s: "발의" },
+    { t: "중·고등학교 무상급식 전면 확대법", c: "교육", s: "위원회" },
+    { t: "소상공인 카드 수수료 인하법", c: "경제", s: "본회의" },
+    { t: "어린이 보행자 보호구역 강화법", c: "안전", s: "위원회" },
+    { t: "기후 적응 도시계획 의무화법", c: "환경", s: "위원회" },
+    { t: "반려동물 진료비 표준화법", c: "생활", s: "발의" },
+    { t: "1인 가구 응급 의료 안전망법", c: "보건", s: "위원회" },
+    { t: "노인 대중교통 연령 조정법", c: "복지", s: "위원회" },
+    { t: "공공 무료 와이파이 의무법", c: "디지털", s: "발의" },
+  ];
+  const row = items.map(x => `
+    <span class="ticker-item">
+      <span class="ti-tag">${x.c}</span>
+      <b>${x.t}</b>
+      <span class="ti-sep"></span>
+      <span>${x.s}</span>
+    </span>
+  `).join("");
+  $("#tickerTrack").innerHTML = row + row;
+}
+
+/* ============ CAROUSEL (HOME) ============ */
+let carIndex = 0;
+let carOffset = 0;
+let carDragging = false;
+let carStartX = 0;
+let carWidth = 0;
+
+function renderCarousel() {
+  const track = $("#carouselTrack");
+  track.innerHTML = PICKS.map((p, i) => `
+    <div class="carousel-slide" data-i="${i}">
+      ${pickHTML(p, i)}
+    </div>
+  `).join("");
+  $("#dots").innerHTML = PICKS.map((_,i) => `<button class="dot ${i===carIndex?'active':''}" data-i="${i}" aria-label="${i+1}번"></button>`).join("");
+  $$("#dots .dot").forEach(d => d.addEventListener("click", () => goTo(+d.dataset.i)));
+  $$(".carousel-slide .pick-cta").forEach((el,i) => el.addEventListener("click", e => { e.stopPropagation(); openModal(PICKS[i].id); }));
+  $$(".carousel-slide").forEach((el,i) => el.addEventListener("click", e => { if (!carWasDrag) openModal(PICKS[i].id); }));
+  $$(".carousel-slide .pick").forEach(el => bindPick3D(el));
+  measureCarousel();
+  applyTransform(false);
+  updateArrows();
+  // mark first pick as in-view for top line draw
+  requestAnimationFrame(() => {
+    const slides = $$(".carousel-slide .pick");
+    if (slides[carIndex]) slides[carIndex].classList.add("in-view");
+  });
+}
+
+function pickHTML(p, i) {
+  const stage = STAGES[p.stage];
+  const stageOrder = ["proposed","committee","plenary","passed"];
+  return `
+    <article class="pick">
+      <div class="pick-shine"></div>
+      <div class="pick-num">${String(i+1).padStart(2,'0')} <span>/ ${String(PICKS.length).padStart(2,'0')}</span></div>
+      <div>
+        <span class="pick-eyebrow">오늘 슥 보기 좋은 법안 · 5월 14일</span>
+        <div class="pick-cats">
+          ${p.cats.map(c => `<span class="tag ${c.accent?'accent':''}">${c.label}</span>`).join("")}
+        </div>
+        <h2>${p.title}</h2>
+        <ul class="summary">
+          ${p.summary.map(s => `<li>${s}</li>`).join("")}
+        </ul>
+        <div class="pick-meta">
+          <span><b>발의일</b> ${p.proposedAt}</span>
+          <span><b>대표 발의</b> ${p.proposer}</span>
+        </div>
+        <button class="pick-cta">
+          슥, 자세히 보기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="pick-foot">
+        <div class="stage-block">
+          <h4>입법 단계</h4>
+          <div class="stage-track">
+            ${stageOrder.map((s,si) => `<div class="stage-step ${si<stage.idx?'done':''} ${si===stage.idx?'active':''}"></div>`).join("")}
+          </div>
+          <div class="stage-labels">
+            ${stageOrder.map((s,si) => `<span class="${si===stage.idx?'active':''}">${STAGES[s].label}</span>`).join("")}
+          </div>
+        </div>
+        <div class="pick-stat">
+          <div class="stat-num stat-pos">${p.sentiment}<span style="font-size:14px; font-weight: 700;">%</span></div>
+          <div class="stat-lbl">시민 찬성 여론</div>
+        </div>
+        <div class="pick-stat">
+          <div class="stat-num">${p.comments.toLocaleString()}</div>
+          <div class="stat-lbl">시민 의견</div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function measureCarousel() {
+  carWidth = $("#carouselViewport").getBoundingClientRect().width;
+}
+
+function goTo(i, animate=true) {
+  carIndex = Math.max(0, Math.min(PICKS.length - 1, i));
+  carOffset = -carIndex * carWidth;
+  applyTransform(animate);
+  $$("#dots .dot").forEach((d,di) => d.classList.toggle("active", di===carIndex));
+  $$(".carousel-slide .pick").forEach((el,ei) => el.classList.toggle("in-view", ei===carIndex));
+  updateArrows();
+}
+
+function applyTransform(animate=true) {
+  const t = $("#carouselTrack");
+  t.classList.toggle("dragging", !animate);
+  t.style.transform = `translateX(${carOffset}px)`;
+}
+
+function updateArrows() {
+  $("#prev").disabled = carIndex === 0;
+  $("#next").disabled = carIndex === PICKS.length - 1;
+}
+
+let carWasDrag = false;
+function bindCarousel() {
+  const viewport = $("#carouselViewport");
+  const track = $("#carouselTrack");
+
+  $("#prev").addEventListener("click", () => goTo(carIndex - 1));
+  $("#next").addEventListener("click", () => goTo(carIndex + 1));
+
+  // pointer drag
+  let wheelAccum = 0;
+  let wheelTimer = null;
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".pick-cta") || e.target.closest("button")) return;
+    carDragging = true;
+    carWasDrag = false;
+    carStartX = e.clientX;
+    track.classList.add("dragging");
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener("pointermove", (e) => {
+    if (!carDragging) return;
+    const dx = e.clientX - carStartX;
+    if (Math.abs(dx) > 6) carWasDrag = true;
+    // dampened drag follow (resistance)
+    const damped = dx * 0.7;
+    track.style.transform = `translateX(${carOffset + damped}px)`;
+  });
+  const endDrag = (e) => {
+    if (!carDragging) return;
+    carDragging = false;
+    const dx = (e.clientX || 0) - carStartX;
+    const threshold = carWidth * 0.35;
+    track.classList.remove("dragging");
+    if (dx < -threshold) goTo(carIndex + 1);
+    else if (dx > threshold) goTo(carIndex - 1);
+    else goTo(carIndex);
+    setTimeout(() => { carWasDrag = false; }, 50);
+  };
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  viewport.addEventListener("pointerleave", endDrag);
+
+  // wheel horizontal swipe (accumulate to avoid sensitivity)
+  let wheelLock = false;
+  viewport.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) < 14 || wheelLock) return;
+    wheelAccum += e.deltaX;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelAccum = 0; }, 220);
+    if (Math.abs(wheelAccum) < 80) return;
+    wheelLock = true;
+    if (wheelAccum > 0) goTo(carIndex + 1);
+    else goTo(carIndex - 1);
+    wheelAccum = 0;
+    setTimeout(() => wheelLock = false, 900);
+  }, { passive: true });
+
+  // keyboard
+  let keyLock = false;
+  document.addEventListener("keydown", (e) => {
+    if (routeFromHash() !== "home") return;
+    if (e.target.tagName === "INPUT") return;
+    if (keyLock) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); keyLock = true; goTo(carIndex + 1); setTimeout(() => keyLock = false, 700); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); keyLock = true; goTo(carIndex - 1); setTimeout(() => keyLock = false, 700); }
+  });
+
+  // resize
+  window.addEventListener("resize", () => { measureCarousel(); applyTransform(false); });
+}
+
+/* ============ CARD 3D HOVER ============ */
+function bindPick3D(el) {
+  let raf = null;
+  el.addEventListener("mousemove", (e) => {
+    if (carDragging) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const rx = (py - 0.5) * -4.5;
+      const ry = (px - 0.5) * 6;
+      const sx = (px - 0.5) * -36;
+      const sy = (py - 0.5) * -22 + 28;
+      el.style.setProperty("--rx", rx + "deg");
+      el.style.setProperty("--ry", ry + "deg");
+      el.style.setProperty("--sx", sx + "px");
+      el.style.setProperty("--sy", sy + "px");
+      el.style.setProperty("--mx", (px * 100) + "%");
+      el.style.setProperty("--my", (py * 100) + "%");
+      el.classList.add("tilting");
+    });
+  });
+  const reset = () => {
+    el.classList.remove("tilting");
+    el.style.removeProperty("--rx");
+    el.style.removeProperty("--ry");
+    el.style.removeProperty("--sx");
+    el.style.removeProperty("--sy");
+  };
+  el.addEventListener("mouseleave", reset);
+  el.addEventListener("pointerdown", reset);
+}
+
+function bindCard3D(el) {
+  let raf = null;
+  el.addEventListener("mousemove", (e) => {
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const rx = (py - 0.5) * -7;
+      const ry = (px - 0.5) * 9;
+      const sx = (px - 0.5) * -28;
+      const sy = (py - 0.5) * -16 + 22;
+      el.style.setProperty("--rx", rx + "deg");
+      el.style.setProperty("--ry", ry + "deg");
+      el.style.setProperty("--sx", sx + "px");
+      el.style.setProperty("--sy", sy + "px");
+      el.style.setProperty("--mx", (px * 100) + "%");
+      el.style.setProperty("--my", (py * 100) + "%");
+      el.classList.add("tilting");
+    });
+  });
+  el.addEventListener("mouseleave", () => {
+    el.classList.remove("tilting");
+    el.style.removeProperty("--rx");
+    el.style.removeProperty("--ry");
+    el.style.removeProperty("--sx");
+    el.style.removeProperty("--sy");
+  });
+}
+
+/* ============ LATEST ============ */
+function renderFilters() {
+  const wrap = $("#filters");
+  wrap.innerHTML = CATEGORIES.map((c,i) => `
+    <button class="chip ${c.id===activeCat?'active':''}" data-cat="${c.id}" style="animation-delay: ${i*40}ms">
+      ${c.id==="all" ? '' : '<span class="dot"></span>'}
+      ${c.label}
+      <span class="count">${c.count}</span>
+    </button>
+  `).join("");
+  $$(".chip", wrap).forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+    });
+  });
+}
+
+function billMatchesFilter(b) {
+  if (activeCat === "all") return true;
+  return b.cats.some(c => c.k === activeCat);
+}
+
+function renderGrid() {
+  renderFilters();
+  const grid = $("#grid");
+  const visible = BILLS.filter(billMatchesFilter);
+  if (!visible.length) {
+    grid.innerHTML = `<div style="grid-column: span 6; padding: 64px 0; text-align:center; color: var(--ink-3); font-size: 14.5px;">해당 분야에서 최근 발의된 법안이 아직 없어요.</div>`;
+    return;
+  }
+  grid.innerHTML = visible.map((b,i) => cardHTML(b,i)).join("");
+  $$(".card", grid).forEach(el => {
+    bindCard3D(el);
+    el.addEventListener("click", (e) => {
+      if (e.target.closest(".bookmark")) return;
+      openModal(el.dataset.id);
+    });
+  });
+  $$(".bookmark", grid).forEach(b => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = b.dataset.id;
+      if (savedSet.has(id)) savedSet.delete(id); else savedSet.add(id);
+      renderGrid();
+    });
+  });
+}
+
+function cardHTML(b, i) {
+  const stage = STAGES[b.stage];
+  const saved = savedSet.has(b.id);
+  return `
+    <article class="card ${b.span} ${b.compact?'compact':''}" data-id="${b.id}" style="--delay: ${Math.min(i,9) * 55}ms">
+      <div class="card-shine"></div>
+      <button class="bookmark ${saved?'saved':''}" data-id="${b.id}" aria-label="저장">
+        ${saved
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3a2 2 0 0 0-2 2v16l8-4 8 4V5a2 2 0 0 0-2-2H6z"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>'}
+      </button>
+      <div class="card-meta">
+        <div class="tag-row">${b.cats.map(c => `<span class="tag ${c.accent?'accent':''}">${c.label}</span>`).join("")}</div>
+      </div>
+      <h3>${b.title}</h3>
+      <div class="summary">${b.summary.slice(0, b.compact?2:3).map(s => `• ${s}`).join("<br/>")}</div>
+      <div class="card-foot">
+        <span class="stage"><span class="stage-dot ${stage.cls}"></span>${stage.label}</span>
+        <span class="suk-hint">슥 훑어보기 →</span>
+        <span class="foot-date">${b.proposedAt}</span>
+      </div>
+    </article>
+  `;
+}
+
+/* ============ WEEKLY ============ */
+function renderWeekly() {
+  const wrap = $("#weeklyList");
+  wrap.innerHTML = WEEKLY.map((w,i) => `
+    <article class="weekly-row" data-id="${w.ref}" style="--delay: ${i*45}ms">
+      <div class="weekly-rank">${String(w.rank).padStart(2,'0')}</div>
+      <div class="weekly-body">
+        <div class="weekly-cats">${w.cats.map(c => `<span class="tag ${c.accent?'accent':''}">${c.label}</span>`).join("")}</div>
+        <div class="weekly-title">${w.title}</div>
+        <div class="weekly-snip">${w.snip}</div>
+      </div>
+      <div class="weekly-stats">
+        <div class="weekly-views">${(w.view/1000).toFixed(1)}k</div>
+        <div>조회 · 이번 주</div>
+        <div class="weekly-trend ${w.down?'down':''}">${w.trend}</div>
+      </div>
+      <div class="weekly-go">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </article>
+  `).join("");
+  $$(".weekly-row", wrap).forEach(el => el.addEventListener("click", () => openModal(el.dataset.id)));
+}
+
+/* ============ MODAL ============ */
+function openModal(id) {
+  const b = ALL_BY_ID[id];
+  if (!b) return;
+  const stage = STAGES[b.stage];
+  const stageOrder = ["proposed","committee","plenary","passed"];
+  const root = $("#modalRoot");
+  root.innerHTML = `
+    <div class="modal-overlay" id="ov">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div>
+            <div class="tag-row" style="margin-bottom: 6px;">
+              ${b.cats.map(c => `<span class="tag ${c.accent?'accent':''}">${c.label}</span>`).join("")}
+            </div>
+            <h2>${b.title}</h2>
+            <div class="modal-meta">
+              <span><b>발의일</b> ${b.proposedAt}</span>
+              <span><b>대표 발의</b> ${b.proposer}</span>
+              <span><b>법안번호</b> 의안 2126-${(b.id||"").toUpperCase()}</span>
+            </div>
+          </div>
+          <button class="close" id="closeBtn" aria-label="닫기">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+              <div style="font-weight:700; font-size: 14px;">현재 단계 · <span style="color:var(--accent-ink)">${stage.label}</span></div>
+              <div style="font-size: 12.5px; color: var(--ink-3);">최근 업데이트 2026.05.13</div>
+            </div>
+            <div class="stage-track">
+              ${stageOrder.map((s,i) => `<div class="stage-step ${i<stage.idx?'done':''} ${i===stage.idx?'active':''}"></div>`).join("")}
+            </div>
+            <div class="stage-labels">
+              ${stageOrder.map((s,i) => `<span class="${i===stage.idx?'active':''}">${STAGES[s].label}</span>`).join("")}
+            </div>
+          </div>
+          <div class="modal-section">
+            <h4>세 줄 요약</h4>
+            <ul>${b.summary.map(s => `<li>${s}</li>`).join("")}</ul>
+          </div>
+          <div class="modal-section">
+            <h4>예상 영향</h4>
+            <p>${b.impact}</p>
+          </div>
+          ${(b.similar && b.similar.length) ? `
+          <div class="modal-section">
+            <h4>유사 법안 ${b.similar.length}건</h4>
+            <div class="similar">
+              ${b.similar.map(s => `
+                <div class="similar-item">
+                  <div>
+                    <div class="similar-title">${s.title}</div>
+                    <div class="similar-meta">${s.date} · ${s.stage}</div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink-4);"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+              `).join("")}
+            </div>
+          </div>` : ''}
+          <div class="modal-actions">
+            <button class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              북마크
+            </button>
+            <button class="btn btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.9 4M15.5 6.5l-6.9 4"/></svg>
+              공유
+            </button>
+            <button class="btn btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              원문 보기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  const close = () => { root.innerHTML = ""; document.body.style.overflow = ""; };
+  document.body.style.overflow = "hidden";
+  $("#ov").addEventListener("click", (e) => { if (e.target.id === "ov") close(); });
+  $("#closeBtn").addEventListener("click", close);
+  document.addEventListener("keydown", function esc(e){ if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
+}
+
+/* ============ NL SEARCH ============ */
+const EXAMPLE_QUERIES = [
+  "최근 청년 월세와 관련된 법안은 뭐가 있어?",
+  "노동자 보호를 강화하는 법안 알려줘",
+  "올해 환경·기후 분야 주요 법안은?",
+  "소상공인을 위한 법안 있어?",
+  "교육 분야에서 최근 올라온 법안",
+  "1인 가구·독거 보건 관련 법안",
+];
+
+function allBillsForSearch() {
+  const set = {};
+  PICKS.forEach(p => set[p.id] = { id: p.id, title: p.title, sum: p.summary[0], cats: p.cats.map(c=>c.label).join(",") });
+  BILLS.forEach(b => { if (!set[b.id]) set[b.id] = { id: b.id, title: b.title, sum: b.summary[0], cats: b.cats.map(c=>c.label).join(",") }; });
+  return Object.values(set);
+}
+
+function keywordFallback(query, list) {
+  const q = query.toLowerCase();
+  const tokens = q.replace(/[?!.,]/g, "").split(/\s+/).filter(t => t.length > 1);
+  const scored = list.map(b => {
+    const hay = (b.title + " " + b.sum + " " + b.cats).toLowerCase();
+    let s = 0;
+    if (hay.includes(q)) s += 5;
+    tokens.forEach(t => { if (hay.includes(t)) s += 1; });
+    return { ...b, s };
+  }).filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0, 4);
+  return scored.length ? scored : list.slice(0, 3);
+}
+
+async function nlSearch(query) {
+  const list = allBillsForSearch();
+  const compact = list.map(b => `- ${b.id} | ${b.title} | ${b.cats} | ${b.sum.slice(0,60)}`).join("\n");
+  const prompt = `당신은 시민에게 한국 법안을 친근하게 큐레이션하는 '슥법'의 AI 어시스턴트입니다.
+
+사용자 질문: "${query}"
+
+아래 법안 목록에서 질문과 가장 관련있는 3-5개를 골라 id를 나열하고, 친근한 반말로 2-3문장 요약해주세요.
+${compact}
+
+반드시 이 JSON 형식으로만 응답하세요 (다른 텍스트 절대 금지):
+{"intro":"친근한 2-3문장 한국어 답변","ids":["id1","id2","id3"]}`;
+
+  try {
+    const res = await window.claude.complete(prompt);
+    const m = res.match(/\{[\s\S]*\}/);
+    if (m) {
+      const obj = JSON.parse(m[0]);
+      const validIds = (obj.ids || []).filter(id => ALL_BY_ID[id]);
+      if (validIds.length && obj.intro) return { intro: obj.intro, ids: validIds.slice(0,5) };
+    }
+  } catch (e) { console.warn("AI search fallback:", e); }
+
+  const matched = keywordFallback(query, list);
+  return {
+    intro: `"${query}"와(과) 관련된 법안 ${matched.length}건을 슥 찾아봤어요. 카드를 눌러 더 자세히 확인해보세요.`,
+    ids: matched.map(b => b.id)
+  };
+}
+
+async function renderSearch(query) {
+  $("#queryEcho").textContent = query || "—";
+  $("#searchInput2").value = query;
+  const aiText = $("#aiText");
+  const grid = $("#searchGrid");
+  aiText.innerHTML = `<span style="color:var(--ink-3)">슥, 법안을 훑어보고 있어요</span><span class="ai-loading-dots"><span>•</span><span>•</span><span>•</span></span>`;
+  grid.innerHTML = `<div style="grid-column: span 6; padding: 32px 0; color: var(--ink-4); font-size: 13.5px; text-align: center;">슥 결과를 불러오는 중…</div>`;
+  renderExamples();
+
+  if (!query) {
+    aiText.innerHTML = `<span style="color:var(--ink-3)">질문을 입력해 주세요.</span>`;
+    grid.innerHTML = "";
+    return;
+  }
+
+  let result;
+  try {
+    result = await nlSearch(query);
+  } catch (e) {
+    result = { intro: "지금은 결과를 불러올 수 없어요. 잠시 뒤 다시 시도해주세요.", ids: [] };
+  }
+
+  // typewriter-ish reveal
+  aiText.textContent = "";
+  const text = result.intro;
+  let i = 0;
+  const step = () => {
+    if (i >= text.length) {
+      aiText.innerHTML = text + `<span class="blink"></span>`;
+      return;
+    }
+    aiText.textContent = text.slice(0, i+1);
+    i += 1;
+    setTimeout(step, 18 + Math.random()*22);
+  };
+  step();
+
+  // render result cards
+  const matched = result.ids.map(id => ALL_BY_ID[id]).filter(Boolean);
+  $("#resultsTitle").textContent = `관련 법안 ${matched.length}건`;
+  if (!matched.length) {
+    grid.innerHTML = `<div style="grid-column: span 6; padding: 48px 0; color: var(--ink-3); font-size: 14px; text-align: center;">관련 법안을 찾지 못했어요. 다른 키워드로 다시 물어보세요.</div>`;
+    return;
+  }
+  // give matched bills appropriate spans for magazine feel
+  const spanCycle = ["span-3","span-3","span-2","span-2","span-2"];
+  grid.innerHTML = matched.map((b,idx) => {
+    const span = spanCycle[idx] || "span-2";
+    const ghost = { ...b, span, compact: span === "span-2" };
+    return cardHTML(ghost, idx);
+  }).join("");
+  $$(".card", grid).forEach(el => {
+    bindCard3D(el);
+    el.addEventListener("click", (e) => {
+      if (e.target.closest(".bookmark")) return;
+      openModal(el.dataset.id);
+    });
+  });
+  $$(".bookmark", grid).forEach(b => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = b.dataset.id;
+      if (savedSet.has(id)) savedSet.delete(id); else savedSet.add(id);
+      renderSearch(query);
+    });
+  });
+}
+
+function renderExamples() {
+  $("#exampleChips").innerHTML = EXAMPLE_QUERIES.map((q,i) => `
+    <button class="example-chip" data-q="${q.replace(/"/g,'&quot;')}">
+      <span class="ec-mark">슥</span>
+      <span>${q}</span>
+    </button>
+  `).join("");
+  $$("#exampleChips .example-chip").forEach(el => {
+    el.addEventListener("click", () => {
+      const q = el.dataset.q;
+      location.hash = `#/search?q=${encodeURIComponent(q)}`;
+    });
+  });
+}
+
+/* ============ INIT ============ */
+renderTicker();
+bindCarousel();
+setRoute(routeFromHash());
+
+/* search submit on Enter (both inputs) */
+function wireSearchInput(el) {
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const q = e.target.value.trim();
+      if (!q) return;
+      location.hash = `#/search?q=${encodeURIComponent(q)}`;
+    }
+  });
+}
+wireSearchInput($("#searchInput"));
+wireSearchInput($("#searchInput2"));
+$("#backHome").addEventListener("click", () => { location.hash = "#/"; });
+
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    const r = routeFromHash();
+    if (r === "home") $("#searchInput").focus();
+    else if (r === "search") $("#searchInput2").focus();
+    else { location.hash = "#/"; setTimeout(() => $("#searchInput").focus(), 100); }
+  }
+});
+</script>
+</body>
+</html>

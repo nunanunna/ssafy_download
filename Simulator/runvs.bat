@@ -1,0 +1,1 @@
+start Algo -ResX=1280 -ResY=480 -windowed

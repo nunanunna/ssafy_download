@@ -1,0 +1,6 @@
+
+--- Optimization Run 2026-06-26 17:09:48 ---
+Params: MG=12.0, DH=0.004, AG=90.0 | Result: {'completed': False, 'progress': 79.07, 'avg_speed': 66.77191659272404, 'max_speed': 115.71, 'max_mid': 9.43, 'lap_time': 120.17068696022034, 'raw_lap_time': None, 'msg': 'Failed at 79.07% progress'}
+Params: MG=12.0, DH=0.004, AG=110.0 | Result: {'completed': False, 'progress': 77.13, 'avg_speed': 65.41718472468916, 'max_speed': 112.0, 'max_mid': 9.1, 'lap_time': 120.1552665233612, 'raw_lap_time': None, 'msg': 'Failed at 77.13% progress'}
+Params: MG=12.0, DH=0.006, AG=90.0 | Result: {'completed': False, 'progress': 80.23, 'avg_speed': 66.9677296819788, 'max_speed': 111.92, 'max_mid': 8.91, 'lap_time': 120.1630482673645, 'raw_lap_time': None, 'msg': 'Failed at 80.23% progress'}
+Params: MG=12.0, DH=0.006, AG=110.0 | Result: {'completed': True, 'progress': 100.0, 'avg_speed': 64.89265125764786, 'max_speed': 114.83, 'max_mid': 9.04, 'lap_time': 155.19916796684265, 'raw_lap_time': None, 'msg': 'Success'}
